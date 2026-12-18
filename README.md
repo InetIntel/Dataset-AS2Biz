@@ -16,7 +16,11 @@ The methodology behind this dataset is described in:
 ## Quick start
 
 - Latest snapshot: see the `data/` directory for snapshot JSON files.
-- File naming: `as2biz.YYYY-MM.json`
+- File naming:
+  - `as2biz.YYYY-MM.json` (v1): every snapshot. Each ASN maps to its business-type labels and their sources.
+  - `as2biz-v2.YYYY-MM.json` (v2, from the 2027-03 snapshot on): the same labels, grouped into the organization's primary business, its other businesses, and labels that were not ranked. See [v2 format](#v2-format-from-the-2027-03-snapshot-on).
+
+Both files of a snapshot contain exactly the same ASNs, labels and sources. v1 continues to be published unchanged, so existing code keeps working.
 
 ## Overview
 
@@ -46,6 +50,60 @@ The JSON structure is:
 }
 ```
 
+## v2 format (from the 2027-03 snapshot on)
+
+Starting with the 2027-03 snapshot, the classifiers distinguish an organization's
+**primary business** (its core operations) from the **other businesses** it also
+provides. `as2biz-v2.YYYY-MM.json` records this split; the labels and sources are
+identical to those in `as2biz.YYYY-MM.json` for the same snapshot.
+
+```json
+{
+  "metadata": {
+    "format_version": 2,
+    "snapshot_month": "{yyyy_mm}",
+    "...": "same fields as v1"
+  },
+  "data": {
+    "AS1": {
+      "primary": {"{business type 1}": "{source}"},
+      "other": {"{business type 2}": "{source}"},
+      "unranked": {},
+      "note": null
+    },
+    "AS2": {
+      "primary": {},
+      "other": {},
+      "unranked": {"{business type 3}": "Reuse from {YYYY-MM}"},
+      "note": null
+    }
+  }
+}
+```
+
+- `primary`: at most two labels describing the organization's core operations,
+  established from direct evidence such as its stated mission, principal
+  offerings or segment disclosures.
+- `other`: every other business the organization evidently provides.
+- `unranked`: labels for which this snapshot made no primary/other judgement.
+  These are labels with source `Inherit from ...` (inherited from sibling ASes)
+  or `Reuse from ...` (carried over from an earlier snapshot). An unranked
+  label is as valid as a ranked one; it was simply not re-classified in this
+  snapshot.
+- `note`: `null` in most cases. A short explanation when the classifier could
+  not rank the evidenced businesses (for example, several equally central
+  operations); in that case `primary` is empty and the labels are in `other`.
+
+Labels with source `Direct - Website`, `Direct - Wikipedia` or
+`Direct - Fallback Web Search AI` are normally ranked into `primary` and `other`.
+
+To recover the v1 mapping from a v2 file:
+
+```python
+v1 = {asn: {**row["primary"], **row["other"], **row["unranked"]}
+      for asn, row in v2["data"].items()}
+```
+
 ## Field description
 
 ### `metadata`
@@ -54,6 +112,7 @@ The JSON structure is:
 - `web_classification_llm`: the main LLM used to classify scraped website content into business categories
 - `web_search_llm`: the search-oriented LLM used for fallback classification from web search
 - `wiki_classification_llm` (from the 2026-09 snapshot on): the LLM used for the Wikipedia fallback classification
+- `format_version` (v2 files only): `2`
 
 From the 2026-09 snapshot on, `metadata` also carries per-source ASN counts.
 The five source counts are disjoint and sum to `total_ases`:
@@ -81,7 +140,7 @@ Example:
 
 ### `data`
 
-`data` is a dictionary keyed by ASN string. Each ASN maps to a dictionary whose keys are business-type labels and whose values record the source of that label.
+`data` is a dictionary keyed by ASN string. In v1, each ASN maps to a dictionary whose keys are business-type labels and whose values record the source of that label. For the v2 layout, see [v2 format](#v2-format-from-the-2027-03-snapshot-on).
 
 Example:
 
