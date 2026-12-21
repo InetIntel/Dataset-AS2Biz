@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "format_version": 2,
+    "snapshot_month": "2026-12",
+    "web_classification_llm": "gpt-5.6-terra",
+    "web_search_llm": "gpt-5.2+web_search tool",
+    "wiki_classification_llm": "gpt-5.2",
+    "total_ases": 3,
+    "ases_from_web_classification": 1,
+    "ases_from_sibling_inheritance": 0,
+    "ases_reused_from_prev": 0,
+    "ases_from_wikipedia": 1,
+    "ases_from_fallback_web_search": 1,
+    "acceptance_test": true
+  },
+  "data": {
+    "38529": {
+      "primary": {
+        "Agriculture, Mining, and Refineries - Oil & Gas": "Direct - Website",
+        "Retail Stores, Wholesale, and E-commerce Sites - Other": "Direct - Website"
+      },
+      "other": {
+        "Computer and Information Technology - Internet Service Provider (ISP)": "Direct - Website",
+        "Computer and Information Technology - Phone Provider": "Direct - Website",
+        "Media, Publishing, and Broadcasting - Online Music and Video Streaming Services": "Direct - Website",
+        "Media, Publishing, and Broadcasting - Music and Video Industry": "Direct - Website",
+        "Media, Publishing, and Broadcasting - Radio and Television Providers": "Direct - Website",
+        "Agriculture, Mining, and Refineries - Refineries & Primary Processing": "Direct - Website",
+        "Utilities (Excluding Internet Service) - Electric Power Generation, Transmission, Distribution": "Direct - Website",
+        "Manufacturing - Food, Beverage, and Tobacco": "Direct - Website",
+        "Manufacturing - Chemical and Pharmaceutical Manufacturing": "Direct - Website",
+        "Manufacturing - Electronics and Computer Components": "Direct - Website",
+        "Manufacturing - Other": "Direct - Website"
+      },
+      "unranked": {},
+      "note": null
+    },
+    "15169": {
+      "primary": {
+        "Computer and Information Technology - Search Engine": "Direct - Wikipedia",
+        "Computer and Information Technology - Hosting, Cloud Provider, Data Center, Server Colocation": "Direct - Wikipedia"
+      },
+      "other": {
+        "Computer and Information Technology - Internet Service Provider (ISP)": "Direct - Wikipedia",
+        "Computer and Information Technology - Phone Provider": "Direct - Wikipedia",
+        "Computer and Information Technology - Software Development": "Direct - Wikipedia",
+        "Media, Publishing, and Broadcasting - Online Music and Video Streaming Services": "Direct - Wikipedia",
+        "Media, Publishing, and Broadcasting - Radio and Television Providers": "Direct - Wikipedia"
+      },
+      "unranked": {},
+      "note": null
+    },
+    "268617": {
+      "primary": {
+        "Computer and Information Technology - Internet Service Provider (ISP)": "Direct - Fallback Web Search AI"
+      },
+      "other": {
+        "Computer and Information Technology - Phone Provider": "Direct - Fallback Web Search AI",
+        "Construction and Real Estate - Civil Eng. Construction (Utility Lines, Roads and Bridges)": "Direct - Fallback Web Search AI"
+      },
+      "unranked": {},
+      "note": "Entity appears to operate telecom services (SCM/VoIP/STFC) while also having a registered core activity of electrical/telecom cabling installation/maintenance."
+    }
+  }
+}
